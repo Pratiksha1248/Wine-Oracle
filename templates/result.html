@@ -1,0 +1,114 @@
+<!doctype html>
+<html>
+<head>
+    <title>Wine Oracle Result</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background: radial-gradient(circle at top, #1a0000, #000000);
+            color: #e6d5b8;
+            font-family: "Cinzel", serif;
+            text-align: center;
+            margin: 0;
+        }
+
+        h1 {
+            font-family: "UnifrakturCook", cursive;
+            color: #b30000;
+            margin-top: 20px;
+            text-shadow: 0 0 15px #660000;
+        }
+
+        .card {
+            background: rgba(0, 0, 0, 0.8);
+            margin: 20px auto;
+            padding: 20px;
+            width: 75%;
+            border-radius: 12px;
+            border: 1px solid #660000;
+            box-shadow: 0 0 20px #330000;
+        }
+
+        h2 {
+            font-family: "UnifrakturCook", cursive;
+            color: #ff4d4d;
+        }
+
+        ul {
+            text-align: left;
+            display: inline-block;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🩸 The Wine Oracle Speaks</h1>
+
+<!-- 🔮 QUALITY -->
+<div class="card">
+    <h2>{{ quality }}</h2>
+    <p>Confidence: {{ confidence }}%</p>
+</div>
+
+<!-- 📜 DETAILED EVALUATION -->
+<div class="card">
+    <h2>📜 Detailed Evaluation</h2>
+    <p><strong>Analysis:</strong> {{ detail }}</p>
+    <p><strong>Profile:</strong> {{ profile }}</p>
+    <!-- <p><strong>Market Insight:</strong> {{ market }}</p> -->
+</div>
+
+<!-- 🧠 CONTRIBUTIONS -->
+<div class="card">
+    <h2>🧠 Composition Influence</h2>
+    <ul>
+        {% for k,v in contributions.items() %}
+        <li>{{ k }} → {{ v }}</li>
+        {% endfor %}
+    </ul>
+</div>
+
+
+<!-- hidden feature data -->
+<div id="data" style="display:none;">{{ features }}</div>
+
+<script>
+/* ================================
+   SAFE FEATURE PARSING (FIXED)
+================================ */
+let rawText = document.getElementById("data").innerText;
+
+// remove brackets safely
+rawText = rawText.replace('[','').replace(']','');
+
+// convert to number array safely
+const raw = rawText.split(',')
+    .map(x => parseFloat(x))
+    .filter(x => !isNaN(x));
+
+</script>
+
+
+<!-- 🧪 DATASET -->
+<div class="card">
+    <h2>🧪 System Transparency</h2>
+    <p>
+        Model trained on physicochemical wine dataset.  
+        Approx accuracy: ~70%. Results may vary based on real-world conditions.
+    </p>
+</div>
+
+<!-- ⚠️ DISCLAIMER -->
+<div class="card">
+    <p>
+        ⚠️ This system provides analytical insights based on composition.  
+        It does not provide consumption or health-related advice.
+    </p>
+</div>
+
+</body>
+</html>
