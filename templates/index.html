@@ -1,6 +1,9 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Wine Oracle</title>
 
   <link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
@@ -52,6 +55,7 @@
       color: #e6d5b8;
       border: none;
       border-bottom: 1px solid #660000;
+      min-width: 0;
     }
 
     small {
@@ -69,6 +73,22 @@
       margin-top: 10px;
     }
 
+    .share-btn {
+      background: transparent;
+      border: 1px solid #b30000;
+      color: #e6d5b8;
+      padding: 10px 22px;
+      border-radius: 6px;
+      font-family: "Cinzel", serif;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .share-btn:hover {
+      background: #660000;
+      box-shadow: 0 0 12px #660000;
+    }
+
     #loading {
       display: none;
       position: fixed;
@@ -84,12 +104,26 @@
       font-size: 24px;
       font-family: "UnifrakturCook", cursive;
     }
+
+    @media (max-width: 600px) {
+      .container {
+        width: 92%;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 
 <body>
 
 <h1>🩸 The Wine Oracle</h1>
+
+<button class="share-btn" type="button" onclick="shareWebsite()">
+  ↗ Share Wine Oracle
+</button>
 
 <div class="container">
 
@@ -99,7 +133,7 @@
 
     <form method="POST" action="/predict" onsubmit="showLoading()">
 
-      <!-- 🍇 ACIDITY -->
+      <!-- ACIDITY -->
       <h3>Acidity</h3>
       <div class="grid">
         <input name="f1" type="number" step="any" placeholder="Fixed Acidity" required>
@@ -107,14 +141,14 @@
         <input name="f3" type="number" step="any" placeholder="Citric Acid" required>
       </div>
 
-      <!-- 🧪 COMPOSITION -->
+      <!-- COMPOSITION -->
       <h3>Composition</h3>
       <div class="grid">
         <input name="f4" type="number" step="any" placeholder="Residual Sugar" required>
         <input name="f5" type="number" step="any" placeholder="Chlorides" required>
       </div>
 
-      <!-- ⚗️ STABILITY -->
+      <!-- STABILITY -->
       <h3>Stability</h3>
       <div class="grid">
         <input name="f6" type="number" step="any" placeholder="Free SO2" required>
@@ -123,39 +157,57 @@
         <input name="f10" type="number" step="any" placeholder="Sulphates" required>
       </div>
 
-      <!-- 🍷 STRUCTURE -->
+      <!-- STRUCTURE -->
       <h3>Structure</h3>
       <div class="grid">
         <input name="f8" type="number" step="any" placeholder="Density" required>
         <input name="f11" type="number" step="any" placeholder="Alcohol (%)" required>
       </div>
 
-      
-
       <button type="submit">Reveal Composition Secrets 🩸</button>
 
     </form>
   </div>
 
-  <!-- ⚡ SYSTEM INFO -->
+  <!-- SYSTEM INFO -->
   <div class="card">
     <h2>System Capabilities</h2>
-    <p>
-      <pre>
-        • Predicts wine quality using ML  
-        • Explains chemical influence  
-        • Contributions are manually calculated
-      </pre>
-    </p>
+    <pre style="color:#aaa; white-space:pre-wrap; font-family:inherit;">
+• Predicts wine quality using ML
+• Explains chemical influence
+• Contributions are manually calculated
+    </pre>
   </div>
 
 </div>
 
-<!-- optional loading fix (if you already have JS, keep it) -->
 <script>
-function showLoading(){
+async function shareWebsite() {
+  const shareData = {
+    title: "The Wine Oracle",
+    text: "Discover the hidden properties of wine using Machine Learning!",
+    url: window.location.origin
+  };
+
+  try {
+    if (navigator.share) {
+      await navigator.share(shareData);
+    } else if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(shareData.url);
+      alert("Website link copied!");
+    } else {
+      window.prompt("Copy your website link:", shareData.url);
+    }
+  } catch (error) {
+    if (error.name !== "AbortError") {
+      window.prompt("Copy your website link:", shareData.url);
+    }
+  }
+}
+
+function showLoading() {
   const loader = document.getElementById("loading");
-  if(loader){
+  if (loader) {
     loader.style.display = "block";
   }
 }
